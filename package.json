@@ -1,0 +1,35 @@
+{
+  "name": "design-token-auditor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm build:plugin && pnpm build:ui",
+    "build:plugin": "vite build --mode plugin",
+    "build:ui": "vite build --mode ui && node -e \"require('fs').renameSync('dist/index.html','dist/ui.html')\"",
+    "dev": "concurrently \"vite build --mode plugin --watch\" \"vite build --mode ui --watch\"",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-window": "^1.8.11",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.109.0",
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "@types/react-window": "^1.8.8",
+    "@vitejs/plugin-react": "^4.5.2",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-singlefile": "^2.0.3",
+    "vitest": "^3.2.1"
+  }
+}
